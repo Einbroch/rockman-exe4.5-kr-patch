@@ -1,0 +1,32 @@
+{
+  "base": "tools\\build_development_patch_077_v1.py",
+  "base_sha256": "0eea9a237a8ec75bbadf1ddfa351cbd4f2e45e914d2d965d39dc29735543d3fc",
+  "output": "tools\\build_development_patch_078_v1.py",
+  "output_sha256": "7a71b4ba425ac83566fbc7def40d5aa8fb133b15c067cc5cb7518ce015698b7a",
+  "changes": [
+    [
+      "        appended,key_patches,keyitem_rom=__import__('graphics_stage077_v1').install(source,appended,key_patches,keyitem_rom)",
+      "        appended,key_patches,keyitem_rom=__import__('graphics_stage077_v1').install(source,appended,key_patches,keyitem_rom)\n        appended,key_patches,keyitem_rom=__import__('graphics_stage078_v1').install(source,appended,key_patches,keyitem_rom)"
+    ],
+    [
+      "__import__('graphics_stage077_v1').predecessor_view(source,target,keyitem_rom)",
+      "__import__('graphics_stage077_v1').predecessor_view(source,__import__('graphics_stage078_v1').predecessor_view(source,target,keyitem_rom),keyitem_rom)"
+    ],
+    [
+      "__import__('graphics_stage077_v1').predecessor_view(source,target,result['keyitem_rom'])",
+      "__import__('graphics_stage077_v1').predecessor_view(source,__import__('graphics_stage078_v1').predecessor_view(source,target,result['keyitem_rom']),result['keyitem_rom'])"
+    ],
+    [
+      " and __import__('graphics_stage077_v1').verify(source,target,keyitem_rom)",
+      " and __import__('graphics_stage077_v1').verify(source,target,keyitem_rom) and __import__('graphics_stage078_v1').verify(source,target,keyitem_rom)"
+    ],
+    [
+      "    __import__('graphics_stage077_v1').verify(source,target,result['keyitem_rom'])",
+      "    __import__('graphics_stage077_v1').verify(source,target,result['keyitem_rom'])\n    __import__('graphics_stage078_v1').verify(source,target,result['keyitem_rom'])"
+    ]
+  ],
+  "dependencies": {
+    "graphics_stage078_v1.py": "34479f817a840e4fc1cd9bc6873f2fcfd41a06cc7fc2d1eca14d9366902316dd",
+    "title_logo_v1.py": "9da3d81e9e38ba1e2821b787496eb093390c188e7b93c4b6978ddbfff1dc0a8d"
+  }
+}
